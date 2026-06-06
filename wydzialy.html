@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sąd Rejonowy w Międzyrzeczu - Wydziały</title>
+    <style>
+        /* Spójne style dla wszystkich podstron */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+        }
+        body { 
+            background-color: #fcfcfc; 
+            color: #222; 
+            line-height: 1.6; 
+        }
+        .top-bar { 
+            background-color: #aa1c24; 
+            color: #fff; 
+            padding: 8px 20px; 
+            font-size: 13px; 
+            display: flex; 
+            justify-content: space-between; 
+            border-bottom: 2px solid #aa1c24;
+        }
+        .top-bar a { 
+            color: #fff; 
+            text-decoration: none; 
+            margin-left: 15px; 
+            font-weight: 600;
+        }
+        header { 
+            background-color: #fff; 
+            border-bottom: 4px solid #aa1c24; 
+            padding: 25px 20px; 
+            display: flex; 
+            align-items: center; 
+        }
+        .logo-placeholder { 
+            width: 75px; 
+            height: 75px; 
+            background-color: #fff; 
+            border: 3px solid #aa1c24; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: bold; 
+            font-size: 14px; 
+            color: #aa1c24;
+            margin-right: 20px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header-title h1 { 
+            font-size: 26px; 
+            color: #aa1c24; 
+            font-weight: 800;
+        }
+        .header-title p { 
+            font-size: 14px; 
+            color: #555; 
+            font-weight: 500;
+        }
+        nav.main-nav { 
+            background-color: #aa1c24; 
+            position: sticky; 
+            top: 0; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        nav.main-nav ul { 
+            display: flex; 
+            list-style: none; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        nav.main-nav ul li a { 
+            display: block; 
+            padding: 16px 22px; 
+            color: #fff; 
+            text-decoration: none; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+        }
+        nav.main-nav ul li a:hover, nav.main-nav ul li a.active { 
+            background-color: #aa1c24; 
+        }
+        .container { 
+            display: flex; 
+            max-width: 1200px; 
+            margin: 25px auto; 
+            padding: 0 15px; 
+            gap: 25px; 
+        }
+        sidebar { 
+            flex: 1; 
+            min-width: 280px; 
+            background-color: #fff; 
+            padding: 20px; 
+            border-radius: 6px; 
+            border-top: 4px solid #aa1c24; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); 
+            height: fit-content;
+        }
+        sidebar h2 { 
+            font-size: 16px; 
+            color: #aa1c24; 
+            margin-bottom: 12px; 
+            border-bottom: 2px solid #f4f6f9; 
+            padding-bottom: 6px; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        sidebar ul { 
+            list-style: none; 
+        }
+        sidebar ul li a { 
+            display: block; 
+            padding: 11px 12px; 
+            color: #444; 
+            text-decoration: none; 
+            border-bottom: 1px solid #f5f5f5; 
+            font-size: 14px; 
+            font-weight: 500;
+        }
+        sidebar ul li a:hover, sidebar ul li a.active { 
+            background-color: #fff5f5; 
+            color: #aa1c24; 
+            font-weight: 700; 
+            padding-left: 18px;
+            transition: all 0.2s;
+        }
+        main { 
+            flex: 3; 
+            background-color: #fff; 
+            padding: 30px; 
+            border-radius: 6px; 
+            border-top: 4px solid #aa1c24; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); 
+        }
+        main h2 { 
+            color: #aa1c24; 
+            margin-bottom: 20px; 
+            border-bottom: 2px solid #f4f6f9; 
+            padding-bottom: 12px; 
+            font-size: 24px;
+        }
+
+        /* Unikalne style dla struktury wydziałów */
+        .department-card {
+            background-color: #fff;
+            border: 1px solid #e9ecef;
+            border-left: 5px solid #aa1c24;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .department-card h3 {
+            color: #aa1c24;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .department-info {
+            font-size: 14px;
+            color: #555;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #e9ecef;
+        }
+        .department-info strong {
+            color: #333;
+        }
+
+        footer { 
+            background-color: #1a1a1a; 
+            color: #ddd; 
+            text-align: center; 
+            padding: 25px; 
+            font-size: 13px; 
+            margin-top: 50px; 
+            border-top: 4px solid #aa1c24; 
+        }
+        footer p { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>Biuletyn Informacji Publicznej (BIP)</div>
+        <div><a href="#">Deklaracja dostępności</a><a href="#">Kontrast A+</a></div>
+    </div>
+
+    <header>
+       <img src="godlo.png" alt="Godło" style="width: 75px; height: 75px; margin-right: 20px; object-fit: contain;">
+        <div class="header-title">
+            <h1>Sąd Rejonowy w Międzyrzeczu</h1>
+            <p>Rzeczypospolita Polska • Portal Informacyjny</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Strona główna</a></li>
+            <li><a href="wokanda.html">Wokanda</a></li>
+            <li><a href="wyroki.html">Wyroki Publiczne</a></li>
+            <li><a href="wydzialy.html" class="active">Wydziały</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <sidebar>
+            <h2>Nawigacja BIP</h2>
+            <ul>
+                <li><a href="index.html">O Instytucji</a></li>
+                <li><a href="wokanda.html">Bieżące rozprawy</a></li>
+                <li><a href="wyroki.html">Publikator orzeczeń</a></li>
+                <li><a href="wydzialy.html" class="active">Struktura i Wydziały</a></li>
+                <li><a href="kontakt.html">Skrzynka Podawcza</a></li>
+            </ul>
+        </sidebar>
+
+        <main>
+            <h2>Wydziały i Struktura Organizacyjna</h2>
+            <p style="margin-bottom: 25px; color: #555;">Poniżej znajdują się informacje o wydziałach orzeczniczych Sądu Rejonowego w Międzyrzeczu, zakresie ich działalności oraz danych kontaktowych do sekretariatów.</p>
+
+            <!-- Wydział 1 -->
+            <div class="department-card">
+                <h3>I Wydział Cywilny</h3>
+                <p>Rozpoznaje sprawy z zakresu prawa cywilnego (m.in. sprawy o zapłatę, własnościowe, spadkowe, odszkodowania) z obszaru właściwości sądu.</p>
+                <div class="department-info">
+                    <p><strong>Przewodniczący wydziału:</strong> SSR Jan Kowalski</p>
+                    <p><strong>Kierownik sekretariatu:</strong> pokój nr 12, tel. przez Discord</p>
+                </div>
+            </div>
+
+            <!-- Wydział 2 -->
+            <div class="department-card">
+                <h3>II Wydział Karny</h3>
+                <p>Rozpoznaje sprawy z zakresu prawa karnego, sprawy o wykroczenia oraz sprawy karnoskarbowe, a także wnioski prokuratorskie dotyczące m.in. aresztów.</p>
+                <div class="department-info">
+                    <p><strong>Przewodniczący wydziału:</strong> SSR Maria Nowak</p>
+                    <p><strong>Kierownik sekretariatu:</strong> pokój nr 25, tel. przez Discord</p>
+                </div>
+            </div>
+
+            <!-- Wydział 3 -->
+            <div class="department-card">
+                <h3>III Wydział Rodzinny i Nieletnich</h3>
+                <p>Rozpoznaje sprawy z zakresu prawa rodzinnego i opiekuńczego, sprawy dotyczące demoralizacji i czynów karalnych nieletnich oraz leczenia odwykowego.</p>
+                <div class="department-info">
+                    <p><strong>Przewodniczący wydziału:</strong> SSR Anna Wiśniewska</p>
+                    <p><strong>Kierownik sekretariatu:</strong> pokój nr 5, tel. przez Discord</p>
+                </div>
+            </div>
+
+            <!-- Wydział 4 -->
+            <div class="department-card">
+                <h3>V Wydział Ksiąg Wieczystych</h3>
+                <p>Prowadzi księgi wieczyste dla nieruchomości z terenu gmin powiatu międzyrzeckiego oraz rozpoznaje wnioski o wpisy w tych księgach.</p>
+                <div class="department-info">
+                    <p><strong>Przewodniczący wydziału:</strong> SSR Piotr Zieliński</p>
+                    <p><strong>Kierownik sekretariatu:</strong> pokój nr 105 (parter), tel. przez Discord</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Sąd Rejonowy w Międzyrzeczu. Wszelkie prawa zastrzeżone.</p>
+        <p>Biuletyn Informacji Publicznej | Serwis spełnia standardy WCAG 2.1</p>
+    </footer>
+
+</body>
+</html>

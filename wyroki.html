@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sąd Rejonowy w Międzyrzeczu - Wyroki Publiczne</title>
+    <!-- Styl identyczny jak w index.html -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #fcfcfc; color: #222; line-height: 1.6; }
+        .top-bar { background-color: #aa1c24; color: #fff; padding: 8px 20px; font-size: 13px; display: flex; justify-content: space-between; border-bottom: 1px solid #801218; }
+        .top-bar a { color: #fff; text-decoration: none; margin-left: 15px; font-weight: 500; }
+        header { background-color: #fff; border-bottom: 4px solid #aa1c24; padding: 25px 20px; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .logo-placeholder { width: 75px; height: 75px; background-color: #f2f2f2; border: 2px solid #aa1c24; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px; color: #aa1c24; margin-right: 20px; }
+        .header-title h1 { font-size: 26px; color: #aa1c24; font-weight: 700; }
+        .header-title p { font-size: 14px; color: #666; font-weight: 500; text-transform: uppercase; }
+        nav.main-nav { background-color: #aa1c24; position: sticky; top: 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 100; }
+        nav.main-nav ul { display: flex; list-style: none; max-width: 1200px; margin: 0 auto; }
+        nav.main-nav ul li a { display: block; padding: 16px 22px; color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; }
+        nav.main-nav ul li a:hover, nav.main-nav ul li a.active { background-color: #fff; color: #aa1c24; }
+        .container { display: flex; max-width: 1200px; margin: 25px auto; padding: 0 15px; gap: 25px; }
+        sidebar { flex: 1; min-width: 280px; background-color: #fff; padding: 20px; border-radius: 6px; border-top: 4px solid #aa1c24; box-shadow: 0 2px 8px rgba(0,0,0,0.06); height: fit-content; }
+        sidebar h2 { font-size: 16px; color: #aa1c24; margin-bottom: 15px; border-bottom: 2px solid #f4f4f4; padding-bottom: 8px; text-transform: uppercase; }
+        sidebar ul { list-style: none; }
+        sidebar ul li a { display: block; padding: 11px 12px; color: #444; text-decoration: none; border-bottom: 1px solid #f5f5f5; font-size: 14px; }
+        sidebar ul li a:hover, sidebar ul li a.active { background-color: #fff5f5; color: #aa1c24; padding-left: 18px; border-left: 3px solid #aa1c24; font-weight: 600; }
+        main { flex: 3; background-color: #fff; padding: 30px; border-radius: 6px; border-top: 4px solid #aa1c24; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        main h2 { color: #aa1c24; margin-bottom: 20px; border-bottom: 1px solid #eaeaea; padding-bottom: 12px; font-size: 24px; }
+        .info-box { background-color: #fff5f5; border-left: 5px solid #aa1c24; padding: 18px; margin-bottom: 25px; font-size: 15px; }
+        .court-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        .court-table th, .court-table td { border: 1px solid #e0e0e0; padding: 12px 15px; text-align: left; }
+        .court-table th { background-color: #fff5f5; color: #aa1c24; font-weight: 700; text-transform: uppercase; }
+        .court-table tr:nth-child(even) { background-color: #fbfbfb; }
+        footer { background-color: #222; color: #ccc; text-align: center; padding: 25px; font-size: 13px; margin-top: 50px; border-top: 4px solid #aa1c24; }
+        @media (max-width: 768px) { .container { flex-direction: column; } nav.main-nav ul { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div>Biuletyn Informacji Publicznej (BIP)</div>
+        <div><a href="#">Deklaracja dostępności</a><a href="#">Kontrast A+</a></div>
+    </div>
+    <header>
+        <img src="godlo.png" alt="Godło" style="width: 75px; height: 75px; margin-right: 20px; object-fit: contain;">
+        <div class="header-title">
+            <h1>Sąd Rejonowy w Międzyrzeczu</h1>
+            <p>Serwis Informacyjny i Biuletyn Informacji Publicznej</p>
+        </div>
+    </header>
+    <nav class="main-nav">
+        <ul>
+            <li><a href="index.html">Strona główna</a></li>
+            <li><a href="wokanda.html">Wokanda</a></li>
+            <li><a href="wyroki.html" class="active">Wyroki Publiczne</a></li>
+            <li><a href="wydzialy.html">Wydziały</a></li>
+            <li><a href="kontakt.html">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <sidebar>
+            <h2>Nawigacja BIP</h2>
+            <ul>
+                <li><a href="index.html">O Instytucji</a></li>
+                <li><a href="wokanda.html">Bieżące rozprawy</a></li>
+                <li><a href="wyroki.html" class="active">Publikator orzeczeń</a></li>
+                <li><a href="wydzialy.html">Struktura i Wydziały</a></li>
+                <li><a href="kontakt.html">Skrzynka Podawcza</a></li>
+            </ul>
+        </sidebar>
+        <main>
+            <h2>Publiczny Rejestr Orzeczeń i Wyroków</h2>
+            <div class="info-box">
+                Zgodnie z ustawą o dostępie do informacji publicznej, wyroki wydane przez Sąd Rejonowy w Międzyrzeczu są jawne po uprzednim usunięciu danych osobowych stron (anonimizacja).
+            </div>
+            <table class="court-table">
+                <thead>
+                    <tr>
+                        <th>Data wydania</th>
+                        <th>Sygnatura akt</th>
+                        <th>Kategoria i opis sprawy</th>
+                        <th>Dokumentacja</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>04.06.2026</td>
+                        <td><b>I C 112/25</b></td>
+                        <td>Sprawa cywilna o zapłatę z tytułu niewykonania umowy.</td>
+                        <td><a href="#" style="color: #aa1c24; font-weight: bold; text-decoration: none;">Pobierz uzasadnienie (.PDF)</a></td>
+                    </tr>
+                    <tr>
+                        <td>28.05.2026</td>
+                        <td><b>II K 995/24</b></td>
+                        <td>Sprawa karna z art. 178a § 1 Kodeksu Karnego.</td>
+                        <td><a href="#" style="color: #aa1c24; font-weight: bold; text-decoration: none;">Pobierz uzasadnienie (.PDF)</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <footer><p>&copy; 2026 Sąd Rejonowy w Międzyrzeczu. Wszelkie prawa zastrzeżone.</p></footer>
+</body>
+</html>
